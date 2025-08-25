@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خدمة الدليفري</title>
+
+  <!-- استدعاء خط الرقعة -->
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: black;
+      color: white;
+      font-family: 'Aref Ruqaa', 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin: 20px 0;
+    }
+
+    button {
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-family: 'Aref Ruqaa', 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+    }
+
+    button:hover {
+      background-color: darkred;
+    }
+
+    form {
+      margin-top: 20px;
+      display: none;
+      text-align: right;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-size: 1.1rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-family: 'Aref Ruqaa', 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚴‍♂️ خدمة الدليفري عندنا أسرع وأسهل!</h1>
+  <p>اطلب دلوقتي وسيب الباقي علينا 💯</p>
+
+  <button onclick="document.getElementById('orderForm').style.display='block'">اطلب الآن</button>
+
+  <form id="orderForm" onsubmit="sendWhatsApp(event)">
+    <label for="name">الاسم:</label>
+    <input type="text" id="name" required>
+
+    <label for="phone">رقم التليفون:</label>
+    <input type="tel" id="phone" required>
+
+    <label for="address">العنوان:</label>
+    <input type="text" id="address" required>
+
+    <label for="city">المدينة:</label>
+    <select id="city" required>
+      <option value="">اختر المدينة</option>
+      <option value="ميت سلسيل">ميت سلسيل</option>
+      <option value="الكردي">الكردي</option>
+      <option value="الرياض">الرياض</option>
+    </select>
+
+    <label for="order">الطلب:</label>
+    <input type="text" id="order" required>
+
+    <label for="details">تفاصيل إضافية (اختياري):</label>
+    <textarea id="details"></textarea>
+
+    <button type="submit">تأكيد الطلب</button>
+  </form>
+
+  <script>
+    function sendWhatsApp(event) {
+      event.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let phone = document.getElementById("phone").value;
+      let address = document.getElementById("address").value;
+      let city = document.getElementById("city").value;
+      let order = document.getElementById("order").value;
+      let details = document.getElementById("details").value;
+
+      if (!name || !phone || !address || !city || !order) {
+        alert("من فضلك املأ كل البيانات المطلوبة ✅");
+        return;
+      }
+
+      let message = `الاسم: ${name}%0Aرقم التليفون: ${phone}%0Aالعنوان: ${address}%0Aالمدينة: ${city}%0Aالطلب: ${order}%0Aتفاصيل إضافية: ${details}`;
+      let phoneNumber = "0111111111111"; // رقم الواتساب
+
+      window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+    }
+  </script>
+</body>
+</html>
